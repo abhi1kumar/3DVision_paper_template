@@ -8,7 +8,7 @@
 \definecolor{sns_blue}{rgb}{0.21, 0.06, 0.42}        % (54,  115, 107)
 \definecolor{sns_violet}{rgb}{0.45, 0.12, 0.51}      % (115,  31, 130)
 \definecolor{sns_orange}{rgb}{0.75, 0.22, 0.46}      % (191,  56, 117)
-\definecolor{sns_orange_two}{rgb}{0.94, 0.38, 0.36}  % (191,  56, 117)
+\definecolor{sns_orange_two}{rgb}{0.94, 0.38, 0.36}  % (240,  97,  92)
 \definecolor{sns_yellow}{rgb}{0.99, 0.91, 0.66}      % (252, 232, 168)
 % colors_temp = sns.color_palette("magma", 10)
 % sns[1] {0.2, 0.06, 0.40}
@@ -37,7 +37,7 @@
 \definecolor{bestBlue}{RGB}{140,180,255}
 \definecolor{secondBlue}{RGB}{200,220,255}
 \definecolor{thirdBlue}{RGB}{229,238,255}
-\definecolor{bestBlueDark}{RGB}{93,164,241}
+\definecolor{bestBlueDark}{RGB}{68,114,196}%93,164,241}
 
 % Table row colors
 \definecolor{gain}{HTML}{34a853}
@@ -103,6 +103,7 @@
 \newcommand{\noIndentHeading}[1]{\noindent\textbf{#1}}
 
 \newcommand{\supp}{Supp\xspace}
+\newcommand{\llm}{LLM\xspace}
 
 % Textual Comments
 \newcommand{\question}[1]{\noindent\fontseries{sb}\textbf{#1}}
@@ -387,14 +388,14 @@
 % Neural Fields
 %===============================================================================
 \newcommand{\querySet}{\mathcal{Q}}
-\newcommand{\query}{\textbf{q}}
-\newcommand{\queryIndex}{\textbf{q}_i}
+\newcommand{\query}{\mathbf{q}}
+\newcommand{\queryIndex}{\mathbf{q}_{i}}
 \newcommand{\outputSet}{\mathcal{O}}
 \newcommand{\params}{\theta}
-\newcommand{\nField}{f}
-\newcommand{\nFieldGT}{f}
+\newcommand{\nField}{\bm{f}}
+\newcommand{\nFieldGT}{\bm{f}}
 \newcommand{\nFieldLearnt}{\nField_{\params}}
-\newcommand{\nFieldPd}{\myHat{f}}
+\newcommand{\nFieldPd}{\myHat{\nField}}
 \newcommand{\nFieldLP}{\nFieldGT^{low}}
 \newcommand{\nFieldGTLP}{\nFieldGT^{\mySp low}}
 \newcommand{\nFieldPdLP}{\nFieldPd^{\mySp low}}
@@ -403,8 +404,26 @@
 \newcommand{\nFieldQNN}{\nFieldPd_\params^{\mySp QNN}}
 \newcommand{\nFieldGS}{\myHat{\nField}_\params^{\mySp GS}}
 \newcommand{\nFieldGSQNN}{\myHat{\nField}_\params^{\mySp GS+QNN}}
+\newcommand{\nFieldScalar}{{f}}
+\newcommand{\nFieldGTScalar}{{f}}
+\newcommand{\nFieldGTLPScalar}{\nFieldGTScalar^{\mySp low}}
+
+\newcommand{\coordinates}{\mathbf{x}}
+\newcommand{\opacity}{o}
 \newcommand{\opacityGT}{\alpha}
 \newcommand{\opacityPd}{\myHat{\alpha}}
+\newcommand{\vecCenter}{\bm{\mu}}
+\newcommand{\matCov}{\bm{\Sigma}}
+\newcommand{\vecQuaternion}{\bm{\mathfrak{q}}}
+\newcommand{\vecScale}{\bm{s}}
+\newcommand{\matRot}{\bm{R}}
+\newcommand{\matScale}{\bm{S}}
+\newcommand{\vecColor}{\bm{\scalarColor}}
+\newcommand{\scalarColor}{{c}}
+\newcommand{\matView}{\bm{W}}
+\newcommand{\matJacob}{\bm{J}}
+\newcommand{\depth}{\mathfrak{d}}
+
 \newcommand{\background}{b}
 \newcommand{\inDim}{d}
 \newcommand{\outDim}{m}
@@ -434,6 +453,11 @@
 \newcommand{\Plucker}{Pl\"ucker\xspace}
 
 \newcommand{\numPrim}{n}
+\newcommand{\gind}{k}
+\newcommand{\mixAffineMat}{\mathbf{A}}
+\newcommand{\mixAffineBias}{\mathbf{b}}
+\newcommand{\mixCoeff}{\pi}
+\newcommand{\constant}{\kappa}
 \newcommand{\error}{\epsilon_q}
 \newcommand{\errorTwo}{\epsilon}
 \newcommand{\errorThree}{\epsilon_3}
@@ -441,8 +465,16 @@
 \newcommand{\sobolev}{r}
 \newcommand{\lambert}{W}
 \newcommand{\measFunc}{Y}
+\newcommand{\vecZ}{\mathbf{z}}
 \newcommand{\mse}{MSE\xspace}
+\newcommand{\view}{v}
+\newcommand{\numViews}{V}
+\newcommand{\mseMean}{\overline{\text{MSE}}}
+\newcommand{\psnrTarget}{\mathcal{P}}
 \newcommand{\neighborhood}{neighborhood\xspace}
+\newcommand{\Neighborhood}{Neighborhood\xspace}
+\newcommand{\neighborhoods}{neighborhoods\xspace}
+\newcommand{\Neighborhoods}{Neighborhoods\xspace}
 
 \newcommand{\receptive}{\Delta}
 \newcommand{\queryInput}{\mathcal{X}}
