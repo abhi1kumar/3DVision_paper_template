@@ -105,9 +105,11 @@
 \newcommand{\YG}{\textcolor{blue}}
 \newcommand{\CCtext}[1]{{\color{my_blue}{#1}}}
 \newcommand{\futureWrite}[1]{{\color{red}{WRITE: #1}  }}
-\newcommand{\prof}{Prof.\xspace}
-\newcommand{\dr}{Dr.\xspace}
-\newcommand{\phd}{Ph.D.\xspace}
+
+% Salutation
+\newcommand{\prof}{Prof\xspace}
+\newcommand{\dr}{Dr\xspace}
+\newcommand{\phd}{PhD\xspace}
 \newcommand{\myself}{\textit{Abhinav Kumar}\xspace}
 
 \newcommand{\green}[1]{\scriptsize\textcolor{ForestGreen}{#1}}
@@ -287,22 +289,22 @@
     \setlength{\fboxsep}{0.06cm}% Controls horizontal width (keep it small)
     \colorbox{#2}{%
         \rule[-0.4ex]{0pt}{2.2ex}% Forces vertical height (adjust 2.6ex for more/less height)
-        \hspace{0.1em}#1\hspace{0.1em}% Optional: fine-tune internal width
+        \hspace{0.1em}{#1}\hspace{0.1em}% Optional: fine-tune internal width
     }%
     \endgroup%
     \hspace{-0.7\fboxsep}%
 }
-\newcommand{\firstB}[1]{\genericB{\textbf{#1}}{\firstColor}}
-\newcommand{\secondB}[1]{\genericB{#1}{\secondColor}}
-\newcommand{\thirdB}[1]{\genericB{#1}{\thirdColor}}
+\newcommand{\firstB}[1]{\genericB{$\mathbf{\!#1\!}$}{\firstColor}}
+\newcommand{\secondB}[1]{\genericB{${#1}$}{\secondColor}}
+\newcommand{\thirdB}[1]{\genericB{${#1}$}{\thirdColor}}
 
-\newcommand{\firstBText}[1]{\hspace{-0.7\fboxsep}\begingroup\setlength{\fboxsep}{0.06cm}\colorbox{\firstColor}{{#1}}\endgroup\hspace{-0.7\fboxsep}}
+\newcommand{\firstBText}[1]{\hspace{-0.7\fboxsep}\begingroup\setlength{\fboxsep}{0.06cm}\colorbox{\firstColor}{\textbf{#1}}\endgroup\hspace{-0.7\fboxsep}}
 \newcommand{\secondBText}[1]{\hspace{-0.7\fboxsep}\begingroup\setlength{\fboxsep}{0.06cm}\colorbox{\secondColor}{{#1}}\endgroup\hspace{-0.7\fboxsep}}
 \newcommand{\thirdBText}[1]{\hspace{-0.7\fboxsep}\begingroup\setlength{\fboxsep}{0.06cm}\colorbox{\thirdColor}{{#1}}\endgroup\hspace{-0.7\fboxsep}}
 
-\newcommand{\firstF}[1]{\cellcolor{\firstColor}$\mathbf{#1}$}
-\newcommand{\secondF}[1]{\cellcolor{\secondColor}$#1$}
-\newcommand{\thirdF}[1]{\cellcolor{\thirdColor}$#1$}
+\newcommand{\firstF}[1]{\cellcolor{\firstColor}$\mathbf{\!#1\!}$}
+\newcommand{\secondF}[1]{\cellcolor{\secondColor}${#1}$}
+\newcommand{\thirdF}[1]{\cellcolor{\thirdColor}${#1}$}
 
 \newcommand{\first}[1]{$\textcolor{sns_blue}{\mathbf{#1}}$}
 \newcommand{\second}[1]{$\textcolor{sns_orange}{\mathbf{#1}}$}
@@ -317,6 +319,7 @@
 \newcommand{\nothing}[1]{{$#1$} {({{$+0.00$}})}}
 
 \newcommand{\sota}{SoTA\xspace}
+\newcommand{\sotaFull}{state-of-the-art\xspace}
 \newcommand{\retrained}{$\!^*$}
 \newcommand{\reimplemented}{$\!^*$}
 \newcommand{\taken}{$^\dagger$}
@@ -327,12 +330,15 @@
 \newcommand{\avg}{Avg\xspace}
 
 % Previous 3DGS Papers
+\newcommand{\twoDGs}{2DGS\xspace}
 \newcommand{\mcmc}{MCMC\xspace}
 \newcommand{\vdgs}{VDGS\xspace}
 \newcommand{\mipSplat}{Mip-Splat\xspace}
 \newcommand{\dbs}{$\beta$-Splat\xspace}
 \newcommand{\sv}{SV\xspace}
 \newcommand{\nht}{NHT\xspace}
+\newcommand{\threeDGut}{3DGUT\xspace}
+\newcommand{\radMesh}{Radiance Mesh\xspace}
 \newcommand{\powerfoam}{PFoam\xspace}
 
 % Previous NeRF Papers
@@ -365,7 +371,7 @@
 \newcommand{\ffhqFull}{Flickr-Faces-HQ\xspace}
 \newcommand{\celebAHQ}{CelebA-HQ\xspace}
 \newcommand{\divTwoK}{DIV2K\xspace}
-\newcommand{\flikr}{Flikr2K\xspace}
+\newcommand{\flikr}{Flickr2K\xspace}
 \newcommand{\ost}{OST\xspace}
 
 % Previous SR papers
@@ -392,9 +398,9 @@
 \newcommand{\nFieldPdLP}{\nFieldPd^{\mySp low}}
 \newcommand{\nFieldMLP}{\nFieldPd_\params^{\mySp MLP}}
 \newcommand{\nFieldCNN}{\nFieldPd_\params^{\mySp CNN}}
-\newcommand{\nFieldQNN}{\nFieldPd_\params^{\mySp QNN}}
+\newcommand{\nFieldQNN}{\nFieldPd_\params^{\mySp CCNN}}
 \newcommand{\nFieldGS}{\myHat{\nField}_\params^{\mySp GS}}
-\newcommand{\nFieldGSQNN}{\myHat{\nField}_\params^{\mySp GS+QNN}}
+\newcommand{\nFieldGSQNN}{\myHat{\nField}_\params^{\mySp GS+CCNN}}
 \newcommand{\nFieldScalar}{{f}}
 \newcommand{\nFieldGTScalar}{{f}}
 \newcommand{\nFieldGTLPScalar}{\nFieldGTScalar^{\mySp low}}
@@ -413,9 +419,10 @@
 \newcommand{\scalarColor}{{c}}
 \newcommand{\matView}{\bm{W}}
 \newcommand{\matJacob}{\bm{J}}
+\newcommand{\transmittance}{\tau}
 \newcommand{\depth}{\mathfrak{d}}
 
-\newcommand{\background}{b}
+\newcommand{\background}{\bm{b}}
 \newcommand{\inDim}{d}
 \newcommand{\outDim}{m}
 \newcommand{\numLayer}{L}
@@ -497,10 +504,10 @@
 \newcommand{\highFid}{high-fidelity\xspace}
 \newcommand{\HighFid}{High-fidelity\xspace}
 
-\newcommand{\qConv}{Qonvolution\xspace}
-\newcommand{\qConvs}{Qonvolutions\xspace}
-\newcommand{\qConvFull}{Queried-Convolution\xspace}
-\newcommand{\qConvsFull}{Queried-Convolutions\xspace}
+\newcommand{\qConv}{CoordConv\xspace}
+\newcommand{\qConvs}{CoordConvs\xspace}
+\newcommand{\qConvFull}{Coordinate-Convolution\xspace}
+\newcommand{\qConvsFull}{Coordinate-Convolutions\xspace}
 \newcommand{\coordConv}{CoordConv\xspace}
 
 \newcommand{\mlp}{MLP\xspace}
@@ -509,9 +516,12 @@
 \newcommand{\cnns}{CNNs\xspace}
 \newcommand{\lcns}{LCNs\xspace}
 \newcommand{\fcns}{FCNs\xspace}
-\newcommand{\qnn}{QNN\xspace}
-\newcommand{\qnns}{QNNs\xspace}
-\newcommand{\coordCnns}{Coordinate \cnns}
+\newcommand{\qnn}{CCNN\xspace}
+\newcommand{\qnns}{CCNNs\xspace}
+\newcommand{\coordCnn}{Coordinate-\cnn}
+\newcommand{\coordCnns}{Coordinate-\cnns}
+\newcommand{\coordCnnShort}{Coord\cnn}
+\newcommand{\coordCnnsShort}{Coord\cnns}
 
 \newcommand{\hashGrid}{hash-grid\xspace}
 \newcommand{\hashGrids}{hash-grids\xspace}
